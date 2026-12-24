@@ -90,7 +90,7 @@ function Compartir({ r, sitio, ahora, cerrar }: { r: Regalo; sitio: string | nul
     return () => { vivo = false; URL.revokeObjectURL(url) }
   }, [r.id, r.clave, enlace, pie])
 
-  const mensaje = `Luz, tienes un regalo esperándote 🎁\n${enlace}\n${pie ? `${pie}. ` : ''}Entra con nuestro PIN y la palabra clave.`
+  const mensaje = `Luz, tienes un regalo esperándote 🎁\n${enlace}\n${pie ? `${pie}. ` : ''}Entra con nuestra fecha y la palabra clave.`
   const puede = !!img && !!navigator.canShare?.({ files: [img.archivo] })
 
   async function compartirQr() {
@@ -113,7 +113,7 @@ function Compartir({ r, sitio, ahora, cerrar }: { r: Regalo; sitio: string | nul
             {img && <a className="boton amarillo ancho" href={img.url} download="regalo-para-luz.png"><DownloadSimple weight="bold" />Descargar el QR</a>}
             <button type="button" className="boton amarillo ancho" onClick={() => navigator.clipboard.writeText(enlace).then(() => avisar('Enlace copiado'), () => avisar(enlace))}><CopySimple weight="bold" />Copiar el enlace</button>
           </div>
-          <p>El QR abre el regalo directo. El enlace pide el PIN y la palabra clave.</p>
+          <p>El QR abre el regalo directo. El enlace pide nuestra fecha y la palabra clave.</p>
         </>
       )}
       <div className="pila">

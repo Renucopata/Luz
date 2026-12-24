@@ -26,13 +26,13 @@ export function Entrada({ admin, titulo }: { admin?: boolean; titulo: string }) 
       <div className="caja"><div className="etiqueta"><h1>{titulo}</h1></div></div>
       <form className="tarjeta-form" onSubmit={entrar}>
         <label className="campo">
-          <span>{admin ? 'Tu PIN' : 'Nuestro PIN'}</span>
+          <span>{admin ? 'Tu PIN' : 'Nuestra fecha'}</span>
           <input name="pin" type="password" inputMode="numeric" autoComplete="off" required placeholder={admin ? 'Solo tú lo sabes' : 'La fecha más linda, 8 números'} />
         </label>
         {!admin && (
           <label className="campo">
             <span>Palabra clave</span>
-            <input name="palabra" autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} required placeholder="¿Cuánto te quiero?" />
+            <input name="palabra" autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} required placeholder="¿Cuánto te amo?" />
           </label>
         )}
         {error && <p className="error" role="alert">{error}</p>}

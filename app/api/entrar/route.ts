@@ -18,7 +18,7 @@ export async function POST(req: Request) {
       await iniciarSesion('admin')
     } else {
       if (!pinLuzValido(s('pin'), s('palabra')))
-        throw new Aviso('El PIN o la palabra clave no coinciden. Pista: nuestra fecha y cuánto te quiero.', 401)
+        throw new Aviso('La fecha o la palabra clave no coinciden. Pista: ¿cuánto te amo?', 401)
       await iniciarSesion('luz')
     }
     return Response.json({ ok: true })
